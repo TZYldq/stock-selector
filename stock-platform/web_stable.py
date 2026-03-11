@@ -297,6 +297,16 @@ async def home():
     return HTMLResponse(HTML_TEMPLATE)
 
 
+@app.get("/index")
+async def index():
+    return HTMLResponse(HTML_TEMPLATE)
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+
 @app.get("/api")
 async def api(text: str):
     try:
@@ -307,9 +317,12 @@ async def api(text: str):
         return {'code': -1, 'message': str(e)}
 
 
+import os
+
 if __name__ == "__main__":
     print("=" * 40)
     print("智能选股平台")
     print("http://localhost:8001")
     print("=" * 40)
-    uvicorn.run(app, host="0.0.0.0", port=8001)
+    port = int(os.environ.get("PORT", 8001))
+    uvicorn.run(app, host="0.0.0.0", port=port)
